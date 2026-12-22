@@ -7,3 +7,9 @@
 - [Why does my child think 1/4 is bigger than 1/3?](https://tidesum.github.io/child-thinks-one-fourth-is-bigger.html): Because 4 is bigger than 3, and until now a bigger number always meant more. In a fraction, a bigger bottom number means more people sharing, so each slice is smaller.
 - [Why can my child count but not say how many?](https://tidesum.github.io/child-counts-but-not-how-many.html): Saying the numbers in order and knowing that the last one tells how many are two separate skills. The second one often comes later.
 - [Math games for kids who can’t read yet](https://tidesum.github.io/math-games-no-reading.html): Eight picture levels for ages 3 to 6. No words, no login, no ads. Look at the picture, tap the fish that fits.
+
+- [Bin Chang](https://tidesum.github.io/author.html): Bin Chang is the editor responsible for TideSum: 10 years on factory floors in 5 countries. Who he is, how this site is put together, and how to report an error.
+- [For parents](https://tidesum.github.io/parents.html): What your child’s math mistakes mean, with a picture to play and something to try at home.
+
+## Related sites (same editor)
+- [Voice Beast](https://voice-beast.github.io/): count out loud, a focus game
