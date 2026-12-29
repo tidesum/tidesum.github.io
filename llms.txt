@@ -1,6 +1,6 @@
 # TideSum
 
-> Free wordless math game for ages 0 to 12. 24 picture levels: six age groups by four modules (count, make, shape, compare). No login, no ads.
+> A times table game with three doors. Ages 0–6: count and make groups. Ages 7–12: Ten Lights, the whole times table. Ages 13+: 9,801 Windows, 99 × 99 with the area model. Free, no login, no ads.
 
 - [Play](https://tidesum.github.io/)
 - [Why does my child measure wrong with a ruler?](https://tidesum.github.io/child-measures-wrong-with-ruler.html): Usually for one of two reasons: they read the number at the end, or they count the marks instead of the spaces between them.
