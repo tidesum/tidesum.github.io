@@ -64,8 +64,34 @@ body.city>:not(#city):not(#live){visibility:hidden}
 <div id="city" hidden></div>
 <button class="f" id="f0"></button><button class="f" id="f1"></button><button class="f" id="f2"></button>
 <div id="mb"></div><div id="bar"><div id="lt"><button id="home"></button><div id="pg"></div></div>
-<div id="tl"><a id="par" href="/parents.html" aria-label="For parents"><svg viewBox="0 0 24 24"><circle cx="8" cy="7" r="3.200"/><circle cx="17" cy="10.500" r="2.300"/><path d="M2.500 20c0-4 2.400-6.500 5.500-6.500s5.500 2.500 5.500 6.500M14.500 16c.7-.7 1.500-1 2.500-1 2.400 0 4 1.800 4 5"/></svg></a><button id="snd" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10zM16 9.500a4 4 0 010 5M18.600 7a8 8 0 010 10"/></svg></button><button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div>
+<div id="tl"><button id="rep"><svg viewBox="0 0 24 24"><path d="M4 4h16v12h-9l-5 4v-4H4zM12 7v3.500M12 13h.01"/></svg></button><a id="par" href="/parents.html" aria-label="For parents"><svg viewBox="0 0 24 24"><circle cx="8" cy="7" r="3.200"/><circle cx="17" cy="10.500" r="2.300"/><path d="M2.500 20c0-4 2.400-6.500 5.500-6.500s5.500 2.500 5.500 6.500M14.500 16c.7-.7 1.500-1 2.500-1 2.400 0 4 1.800 4 5"/></svg></a><button id="snd" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10zM16 9.500a4 4 0 010 5M18.600 7a8 8 0 010 10"/></svg></button><button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div>
 <button id="next" hidden aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 001.500.9l12-7.500a1 1 0 000-1.800l-12-7.500A1 1 0 007 4.500z"/></svg></button>
+<script data-game="tidesum">/* "Report a problem" for TideSum and Cari Anomali. Source: agent-line/games/_report/report.js; do not edit the copies.
+   Same Google form as Voice Crown; "game" says which game a row is about. REPORT.open() shows the box, REPORT.ctx says where the player was. */
+window.REPORT=(()=>{'use strict';
+const ds=document.currentScript.dataset,GAME=ds.game,isID=()=>document.documentElement.lang==='id',URL_='https://docs.google.com/forms/d/e/1FAIpQLScH8vSVKD2ZW07nSqrFCuh44_W0xPkihOg-VAg4yhFqO3Vsjg/formResponse';
+const ID_={t:'Lapor masalah',p:'Apa yang terjadi? Jangan tulis nama atau nomor telepon.',c:['Macet atau rusak','Terlalu sulit','Bingung harus apa','Aku punya saran'],s:'Kirim',x:'Tutup',n:'Pilih satu atau tulis sesuatu dulu.',ok:'Terkirim. Terima kasih! Semua laporan kami baca.',no:'Gagal terkirim. Periksa koneksi, lalu coba lagi.'},
+EN={t:'Report a problem',p:'What happened? Please do not write your name or phone number.',c:['It froze or broke','Too hard','I am not sure what to do','I have an idea'],s:'Send',x:'Close',n:'Pick one or write something first.',ok:'Sent. Thank you! We read every report.',no:'Could not send. Check your connection and try again.'};
+let T=isID()?ID_:EN;
+const TAG=['broken','hard','lost','idea'];
+const post=o=>{const b=new URLSearchParams({'entry.1671590678':JSON.stringify({game:GAME,...o,t:new Date().toISOString()})});return{beacon(){try{if(navigator.sendBeacon&&navigator.sendBeacon(URL_,b))return}catch(e){}fetch(URL_,{method:'POST',mode:'no-cors',keepalive:true,body:b}).catch(()=>{})},send:()=>fetch(URL_,{method:'POST',mode:'no-cors',body:b})}};
+let d=null,ctx=()=>'';
+function build(){T=isID()?ID_:EN;const s=document.getElementById('rpt-s')||document.createElement('style');s.id='rpt-s';s.textContent=`#rpt{visibility:visible!important;margin:auto;border:0;border-radius:22px;padding:18px;width:min(440px,calc(100vw - 20px));max-height:calc(100dvh - 16px);overflow:auto;background:${ds.bg||'#fff'};color:${ds.ink||'#12324A'};font:600 16px/1.35 system-ui,sans-serif;box-shadow:0 18px 60px #0009;user-select:text;-webkit-user-select:text}
+#rpt::backdrop{background:#050a1ec0}#rpt h2{margin:0 0 12px;font:800 22px/1.15 system-ui,sans-serif}#rpt .c{display:grid;grid-template-columns:1fr 1fr;gap:8px}#rpt button{font:700 16px/1.2 system-ui,sans-serif;color:inherit;min-height:46px;border:2px solid ${ds.line||'#b9c8d2'};border-radius:13px;background:none;padding:6px 10px;cursor:pointer;width:auto;height:auto;touch-action:manipulation}
+#rpt .c button[aria-pressed=true]{background:${ds.on||'#12324A'};border-color:${ds.on||'#12324A'};color:${ds.onink||'#fff'}}#rpt textarea{display:block;width:100%;box-sizing:border-box;margin:10px 0;height:92px;resize:none;border:2px solid ${ds.line||'#b9c8d2'};border-radius:13px;background:${ds.field||'#f4f8fa'};color:inherit;font:500 16px/1.35 system-ui,sans-serif;padding:10px 12px;user-select:text;-webkit-user-select:text}#rpt textarea::placeholder{color:inherit;opacity:.72}
+#rpt .r{display:flex;gap:8px}#rpt .r button{flex:1}#rpt .go{background:${ds.go||'#FF5A4E'};border-color:transparent;color:${ds.goink||'#fff'}}#rpt .go:disabled{opacity:.5}#rpt button:focus-visible,#rpt textarea:focus-visible{outline:3px solid ${ds.ring||'#5b7be8'};outline-offset:2px}#rpt p{margin:10px 0 0;min-height:22px}#rpt p:empty{display:none}
+@media(max-height:430px){#rpt{width:min(640px,calc(100vw - 20px));padding:10px 14px}#rpt h2{font-size:18px;margin-bottom:7px}#rpt .c{grid-template-columns:repeat(4,1fr)}#rpt .c button{font-size:14px;padding:4px 6px}#rpt textarea{height:62px;margin:7px 0}#rpt p{margin-top:6px}}`;document.head.append(s);
+ d=document.createElement('dialog');d.id='rpt';d.setAttribute('aria-labelledby','rpt-t');d.innerHTML=`<h2 id="rpt-t">${T.t}</h2><div class="c">${T.c.map((c,i)=>`<button type="button" aria-pressed="false" data-t="${TAG[i]}">${c}</button>`).join('')}</div><textarea maxlength="800" aria-label="${T.p}" placeholder="${T.p}"></textarea><div class="r"><button type="button" class="x">${T.x}</button><button type="button" class="go">${T.s}</button></div><p role="status"></p>`;document.body.append(d);
+ const m=d.querySelector('textarea'),st=d.querySelector('p'),go=d.querySelector('.go');
+ for(const e of['keydown','keyup','keypress','pointerdown','pointerup','click'])d.addEventListener(e,v=>v.stopPropagation());   // the game must not react to typing
+ d.querySelector('.c').onclick=e=>{const b=e.target.closest('button');if(b){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');st.textContent=''}};
+ d.querySelector('.x').onclick=()=>d.close();
+ go.onclick=async()=>{const tags=[...d.querySelectorAll('[aria-pressed=true]')].map(b=>b.dataset.t),msg=m.value.trim();if(!tags.length&&!msg){st.textContent=T.n;return}
+  go.disabled=true;let at='';try{at=ctx()}catch(e){}
+  try{await post({kind:'report',lang:document.documentElement.lang,tags,msg,at,size:innerWidth+'x'+innerHeight,ua:navigator.userAgent.slice(0,140)}).send();st.textContent=T.ok;m.value='';d.querySelectorAll('[aria-pressed=true]').forEach(b=>b.setAttribute('aria-pressed','false'))}catch(e){st.textContent=T.no}
+  go.disabled=false}}
+return{open(){if(d&&d.open)return;if(!d||T!==(isID()?ID_:EN)){if(d)d.remove();build()}d.querySelector('p').textContent='';d.showModal();d.querySelector('.c button').focus({preventScroll:true})},post,get label(){return(isID()?ID_:EN).t},set ctx(f){ctx=f}}})();
+</script>
 <script>/* Sound for the whole sea. Everything is synthesised live: no audio files.
    Ten Lights is a ten-step music box: each lit light is one note, so 3 x 8 plays eight beats and rests for two. */
 window.SND=(()=>{'use strict';
@@ -301,7 +327,7 @@ function opBtn(o,x,y,w,h){const can=!!mv(S,o)&&!won,hi=hintOp===o,p=press&&press
  if(hi){g.strokeStyle=Y;g.lineWidth=4+k*3;g.beginPath();g.roundRect(x-3,y-3,w+6,h+6,24);g.stroke()}g.restore();
  if((hi||nw)&&T-loadT>1&&can)later.push(()=>finger(x+w*.6,y+h*.5,Math.min(w,h)*.62));B('op'+o,x,y,w,h,()=>move(o),OPS[o])}
 let later=[];
-const SVGp={back:'M15 5l-7 7 7 7',undo:'M9 6L4 11l5 5M4 11h10a5 5 0 010 10h-3',re:'M19 12a7 7 0 11-2.2-5.1M19 4v4h-4',bulb:'M9 18h6M10 21h4M12 3a6 6 0 00-3.6 10.8c.6.5.6 1.200.6 2.200h6c0-1 0-1.700.6-2.200A6 6 0 0012 3',snd:'M4 10v4h3l5 4V6L7 10zM16 9.500a4 4 0 010 5M18.600 7a8 8 0 010 10',mut:'M4 10v4h3l5 4V6L7 10zM16 10l4 4M20 10l-4 4',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',full:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',up:'M12 15V3M7 8l5-5 5 5M2 19c2.500-2.500 4.200-2.500 6.700 0s4.200 2.500 6.700 0 4.200-2.500 6.600 0',fish:'M3 12c3-5.500 9.500-6.500 13.500-1.500L21 7v10l-4.500-3.500C12.500 18.500 6 17.500 3 12zM7.500 11h.01',play:'M8 5l11 7-11 7z'};
+const SVGp={back:'M15 5l-7 7 7 7',undo:'M9 6L4 11l5 5M4 11h10a5 5 0 010 10h-3',re:'M19 12a7 7 0 11-2.2-5.1M19 4v4h-4',bulb:'M9 18h6M10 21h4M12 3a6 6 0 00-3.6 10.8c.6.5.6 1.200.6 2.200h6c0-1 0-1.700.6-2.200A6 6 0 0012 3',snd:'M4 10v4h3l5 4V6L7 10zM16 9.500a4 4 0 010 5M18.600 7a8 8 0 010 10',mut:'M4 10v4h3l5 4V6L7 10zM16 10l4 4M20 10l-4 4',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',full:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',msg:'M4 4h16v12h-9l-5 4v-4H4zM12 7v3.500M12 13h.01',up:'M12 15V3M7 8l5-5 5 5M2 19c2.500-2.500 4.200-2.500 6.700 0s4.200 2.500 6.700 0 4.200-2.500 6.600 0',fish:'M3 12c3-5.500 9.500-6.500 13.500-1.500L21 7v10l-4.500-3.500C12.500 18.500 6 17.500 3 12zM7.500 11h.01',play:'M8 5l11 7-11 7z'};
 for(const k in SVGp)SVGp[k]=new Path2D(SVGp[k]);
 const glyph=(k,x,y,z,c,fill)=>{g.save();g.translate(x-z/2,y-z/2);g.scale(z/24,z/24);g.strokeStyle=g.fillStyle=c;g.lineWidth=2.6;g.lineCap=g.lineJoin='round';if(fill)g.fill(SVGp[k]);g.stroke(SVGp[k]);g.restore()};
 /* same white tiles as TideSum's own bar */
@@ -329,7 +355,7 @@ function home(){bg('#161c48','#0d1238',0);const P=port(),z=P?Math.min(W*1.02,H*.
  pill('play',n>1?'Keep going':'Play',cx-bw/2,by0,bw,bh,()=>{const i=LV.findIndex(l=>!litN(l[0]));i<0?go('map'):load(i)},0,'play');
  const hw=(bw-14)/2;pill('map',`${n} of 81`,cx-bw/2,by0+bh+18,hw,Math.max(44,bh*.78),()=>go('map'),1,'grid');pill('night','Night Catch',cx+7,by0+bh+18,hw,Math.max(44,bh*.78),night,1,'fish');
  if(!P&&H>480&&sv.best)fit(`Night Catch best: ${sv.best}`,cx,by0+bh*1.78+52,18,mw,'rgba(255,255,255,.76)');
- ic('sea','up',14,14,44,close,'Back to the three doors');tools(W-58,14)}
+ ic('sea','up',14,14,44,close,'Back to the three doors');tools(W-58,14);ic('rep','msg',W-58-52*(document.documentElement.requestFullscreen?2:1),14,44,()=>REPORT.open(),REPORT.label)}
 function map(){bg('#1a2464','#10163f',0);const P=port(),n=lit();
  if(P){const z=Math.min(W-20,H*.6);table((W-z)/2-4,H*.2,z,1);fit(`${n} of 81 lights on`,W/2,H*.13,28,W-40,Y);side(W/2,H*.2+z+26,W-40,H-(H*.2+z)-40)}
  else{const z=Math.min(H-24,W*.56);table(W-z-22,12,z,1);const cx=(W-z-22)/2;fit(n,cx,H*.2,Math.min(84,H*.17),W-z-90,Y);fit('of 81 lights on',cx,H*.32,Math.min(26,H*.06),W-z-90,'#fff');side(cx,H*.42,W-z-90,H*.5)}
@@ -419,7 +445,7 @@ return{open,close,point(c,x,y,z,t){const g0=g,T0=T;g=c;T=t;finger(x,y,z);g=g0;T=
    Pull out a block, flip the switch, and the block is multiplied in four parts: tens x tens, ones x tens, tens x ones, ones x ones. */
 window.CITY=(()=>{'use strict';
 const root=document.getElementById('city'),fmt=n=>n.toLocaleString('en'),I=p=>`<svg viewBox="0 0 24 24">${p}</svg>`,
-IC={back:I('<path d="M15 5l-7 7 7 7"/>'),snd:I('<path d="M4 10v4h3l5 4V6L7 10zM16 9.500a4 4 0 010 5M18.600 7a8 8 0 010 10"/>'),mut:I('<path d="M4 10v4h3l5 4V6L7 10zM17 9.500l5 5M22 9.500l-5 5"/>'),bulb:I('<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.500 10.900V15h7v-1.100A6 6 0 0012 3z"/>'),pow:I('<path d="M12 3v9M6.500 7a8 8 0 1011 0"/>'),nx:I('<path d="M4 12h15M13 5l7 7-7 7"/>'),moon:I('<path d="M20 14A8.500 8.500 0 1110 4a7 7 0 0010 10z"/>')};
+IC={msg:I('<path d="M4 4h16v12h-9l-5 4v-4H4zM12 7v3.500M12 13h.01"/>'),back:I('<path d="M15 5l-7 7 7 7"/>'),snd:I('<path d="M4 10v4h3l5 4V6L7 10zM16 9.500a4 4 0 010 5M18.600 7a8 8 0 010 10"/>'),mut:I('<path d="M4 10v4h3l5 4V6L7 10zM17 9.500l5 5M22 9.500l-5 5"/>'),bulb:I('<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.500 10.900V15h7v-1.100A6 6 0 0012 3z"/>'),pow:I('<path d="M12 3v9M6.500 7a8 8 0 1011 0"/>'),nx:I('<path d="M4 12h15M13 5l7 7-7 7"/>'),moon:I('<path d="M20 14A8.500 8.500 0 1110 4a7 7 0 0010 10z"/>')};
 /* switch, size of the city, windows to find (all of them unless given) */
 const LV=[[12,12],[24,12],[36,20],[144,20],[221,30],[360,99,5],[625,99],[1728,99],[2021,99],[2520,99,5],[7200,99],[9801,99]].map(([n,z,k])=>{const p=pairs(n,z);return{n,z,p,k:k||p.length}});
 function pairs(n,z){const p=[];for(let a=Math.ceil(n/z);a*a<=n;a++)if(n%a===0)p.push(a);return p}
@@ -429,7 +455,7 @@ let on=false,scr='',li=0,V=null,x=1,y=1,hits=[],miss=[],tries=0,hinted=0,won=0,a
 const $=id=>document.getElementById(id),hash=h=>{try{history.replaceState(null,'',h||location.pathname)}catch(e){}};
 const sndB=()=>`<button class="ib" data-a="snd" aria-label="Sound" aria-pressed="${SND.mute}">${SND.mute?IC.mut:IC.snd}</button>`;
 function menu(){scr='menu';run=null;const nx=LV.findIndex((_,i)=>!sv.s[i]);
- root.innerHTML=`<div id="cm"><div class="top"><button class="ib" data-a="close" aria-label="Home">${IC.back}</button><div class="s"></div><h2>13+</h2><div class="s"></div>${sndB()}</div><div id="cg">${LV.map((l,i)=>`<button data-l="${i}" class="${i===nx?'nx':''}" aria-label="Switch ${l.n}, ${sv.s[i]||0} of 3 lights">${fmt(l.n)}<span>${[1,2,3].map(k=>`<i class="${sv.s[i]>=k?'on':''}"></i>`).join('')}</span></button>`).join('')}</div><button class="big" data-a="night">${IC.moon} Night shift${sv.best?' · '+sv.best:''}</button></div>`;hash('#13')}
+ root.innerHTML=`<div id="cm"><div class="top"><button class="ib" data-a="close" aria-label="Home">${IC.back}</button><div class="s"></div><h2>13+</h2><div class="s"></div><button class="ib" data-a="rep" aria-label="${REPORT.label}">${IC.msg}</button>${sndB()}</div><div id="cg">${LV.map((l,i)=>`<button data-l="${i}" class="${i===nx?'nx':''}" aria-label="Switch ${l.n}, ${sv.s[i]||0} of 3 lights">${fmt(l.n)}<span>${[1,2,3].map(k=>`<i class="${sv.s[i]>=k?'on':''}"></i>`).join('')}</span></button>`).join('')}</div><button class="big" data-a="night">${IC.moon} Night shift${sv.best?' · '+sv.best:''}</button></div>`;hash('#13')}
 function shell(){scr='play';root.innerHTML=`<div id="cp"><div class="top"><button class="ib" data-a="menu" aria-label="Back">${IC.back}</button><div class="s"></div><div id="cn" class="plate"></div><div class="s"></div><button class="ib" data-a="hint" aria-label="Hint">${IC.bulb}</button>${sndB()}</div><div id="cw"></div><div id="ca"><canvas id="cc" role="img" aria-label="A city of windows"></canvas></div><div id="cd"><div id="cs" role="status"></div><div class="row">${dial('x','Street')}<b>×</b>${dial('y','Floor')}</div><button id="cf" aria-label="Flip the switch"></button></div></div>`;bind()}
 const dial=(k,n)=>`<div class="dial"><button class="st" data-k="${k}" data-d="-1" aria-label="${n} down">−</button><span id="v${k}"></span><button class="st" data-k="${k}" data-d="1" aria-label="${n} up">+</button></div>`;
 function begin(v){V=v;hits=[];miss=[];tries=hinted=won=moved=col=0;anim=null;bgk='';x=y=Math.max(2,Math.round(V.z*.3));$('cn').textContent=fmt(V.n);$('cs').textContent='';ui()}
@@ -471,7 +497,7 @@ let dg=null,rep=0,held=0;
 function bind(){const w=$('ca');w.onpointerdown=e=>{if(anim||won||run&&run.over)return;try{w.setPointerCapture(e.pointerId)}catch(_){}const r=w.getBoundingClientRect(),a=(e.clientX-r.left-G.ox)/G.c,b=(G.oy-e.clientY+r.top)/G.c;dg={X:e.clientX,Y:e.clientY,x,y};if(e.pointerType==='mouse'||Math.hypot(a-x,b-y)*G.c>70){set(Math.round(a),Math.round(b));dg.x=x;dg.y=y}};
  w.onpointermove=e=>{if(dg&&!anim&&!won)set(Math.round(dg.x+(e.clientX-dg.X)/G.c),Math.round(dg.y+(dg.Y-e.clientY)/G.c))};w.onpointerup=w.onpointercancel=()=>dg=null;
  for(const b of root.querySelectorAll('.st')){const f=()=>{if(anim||won||run&&run.over)return;const d=+b.dataset.d;b.dataset.k==='x'?set(x+d,y):set(x,y+d)},stop=()=>{clearTimeout(rep);clearInterval(rep)};b.onclick=()=>{if(!held)f();held=0};b.onpointerdown=()=>{stop();held=0;rep=setTimeout(()=>{held=1;rep=setInterval(f,70)},350)};b.onpointerup=b.onpointerleave=b.onpointercancel=stop;b.oncontextmenu=e=>e.preventDefault()}$('cf').onclick=flip}
-root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(b.dataset.l){fx('tap');load(+b.dataset.l)}else if(a==='close')close();else if(a==='menu'){fx('tap');menu()}else if(a==='night'){fx('tap');night()}else if(a==='hint')hint();else if(a==='snd'){SND.toggle();b.setAttribute('aria-pressed',SND.mute);b.innerHTML=SND.mute?IC.mut:IC.snd}});
+root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(b.dataset.l){fx('tap');load(+b.dataset.l)}else if(a==='close')close();else if(a==='menu'){fx('tap');menu()}else if(a==='night'){fx('tap');night()}else if(a==='hint')hint();else if(a==='rep')REPORT.open();else if(a==='snd'){SND.toggle();b.setAttribute('aria-pressed',SND.mute);b.innerHTML=SND.mute?IC.mut:IC.snd}});
 addEventListener('keydown',e=>{if(!on||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='Escape')return scr==='menu'?close():menu();if(scr!=='play')return;const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key],m=e.shiftKey?10:1;if(k){if(!anim&&!won&&!(run&&run.over))set(x+k[0]*m,y+k[1]*m)}else if(e.key==='Enter'||e.key===' '){if(document.activeElement&&document.activeElement.closest('#city button'))return;flip()}else if(e.key==='h')hint();else return;e.preventDefault()});
 function loop(t){if(!on)return;raf=requestAnimationFrame(loop);const dt=Math.min(.1,(t-last)/1000);last=t;SND.st.a=Math.min(9,x);SND.st.b=Math.min(9,y);SND.st.near=run?.7:.45;SND.st.fast=run?1:0;SND.st.w=1;SND.tick('deep');if(scr!=='play')return;
  if(run&&!run.over){if(!won&&!document.hidden)run.e-=dt*(anim?0:1);const i=root.querySelector('#cw u i');if(i){i.style.width=Math.max(0,run.e/run.max*100)+'%';i.parentNode.classList.toggle('lo',run.e<12)}if(run.e<=0&&!anim&&!won)over()}
@@ -786,7 +812,7 @@ const mapB=btn(PATH.length,mb,i=>go(PATH[i])),modB=btn(4,$('pg'),i=>go(S.p.b*4+i
 function place(){const play=!S.map;
   fb.forEach((b,i)=>{b.hidden=!play||S.book||S.st==='show'||i>=S.p.ch.length;if(b.hidden)return;const r=L.r*1.3;b.style.cssText=`left:${L.fx[i]-r}px;top:${L.fy[i]-r}px;width:${r*2}px;height:${r*2}px`;const v=S.p.ch[i];b.setAttribute('aria-label',typeof v==='function'?`Fish ${i+1}`:`Fish ${v}`)});
   const n=$('next');n.hidden=!(play&&S.nx&&S.st==='show')||S.book;n.style.left=(L.por?W/2:(L.fx[0]+L.fx[L.fx.length-1])/2)+'px';n.style.top=(L.por?H*.8:H*.76)+'px';
-  const D=!play&&!S.shelf;mb.hidden=play||D;$('home').hidden=D||EM;$('pg').hidden=true;$('par').hidden=!D;if($('doors').hidden===D){$('doors').hidden=!D}if(D)doors();
+  const D=!play&&!S.shelf;mb.hidden=play||D;$('home').hidden=D||EM;$('pg').hidden=true;$('rep').hidden=$('par').hidden=!D;if($('doors').hidden===D){$('doors').hidden=!D}if(D)doors();
   if(!play)mapLay().o.forEach(([x,y,z],i)=>{mapB[i].style.cssText=`left:${x-z*.6}px;top:${y-z*.6}px;width:${z*1.2}px;height:${z*1.2}px`;mapB[i].setAttribute('aria-label',`Picture ${i+1} of ${PATH.length}`)});
   modB.forEach((b,i)=>{const on=S.p.s===i;b.setAttribute('aria-current',on?'true':'false');b.style.background=on?C.ink:MOD[i];b.style.color=on||i===3?C.white:C.ink;b.setAttribute('aria-label',MN[i]);b.innerHTML=IC[i]});
   $('home').innerHTML=sv('<path d="M15 5l-7 7 7 7"/>');$('home').setAttribute('aria-label','Back');
@@ -796,7 +822,7 @@ window.TS={S,C,LV,AGE,home,size,tick,draw,go,pick,mark,g,film(v){FILM=v;layout()
 if(!window.__headless){
   const rs=()=>size(innerWidth,innerHeight,Math.min(2.5,devicePixelRatio||1));addEventListener('resize',rs);
   fb.forEach((b,i)=>b.onclick=()=>pick(i));$('next').onclick=()=>{const n=nextOf(S.i);if(EM)window.top.location.href=n<0?'/':'/#p-'+(n+1);else go(n)};
-  $('home').onclick=()=>!S.map&&PATH.includes(S.i)?shelf():home();$('d0').onclick=()=>{SND.fx('tap');shelf()};$('d1').onclick=()=>dive();$('d2').onclick=()=>{SND.fx('dive');CITY.open()};try{S.done=JSON.parse(localStorage.getItem('tidesum'))||{}}catch(e){}
+  $('rep').setAttribute('aria-label',REPORT.label);$('rep').onclick=()=>{SND.fx('tap');REPORT.open()};REPORT.ctx=()=>({at:location.hash||'home',ten:TEN.s.goal,city:CITY.s.n||0,fish:S.i+1,done:[PATH.filter(i=>S.done[i]).length,Object.keys(TEN.sv.s).length,CITY.stars().filter(Boolean).length]});$('home').onclick=()=>!S.map&&PATH.includes(S.i)?shelf():home();$('d0').onclick=()=>{SND.fx('tap');shelf()};$('d1').onclick=()=>dive();$('d2').onclick=()=>{SND.fx('dive');CITY.open()};try{S.done=JSON.parse(localStorage.getItem('tidesum'))||{}}catch(e){}
   const mb2=()=>$('snd').setAttribute('aria-pressed',SND.mute);$('snd').onclick=()=>{SND.toggle();mb2()};mb2();TEN.onClose=CITY.onClose=()=>{mb2();home()};
   $('full').onclick=()=>{const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen?.())?.catch?.(()=>{})};
   addEventListener('keydown',e=>{if(TEN.on||CITY.on)return;if('123'.includes(e.key)&&e.key)pick(+e.key-1);if(e.key==='ArrowRight'&&S.nx)$('next').click()});
@@ -804,5 +830,28 @@ if(!window.__headless){
   let last=0;const loop=n=>{const dt=Math.min(.05,(n-last)/1000||0);last=n;if(TEN.on||CITY.on){requestAnimationFrame(loop);return}SND.tick('sea');const s=S.st;tick(dt);if(s!==S.st)place();draw();requestAnimationFrame(loop)};
   rs();h();if(EM&&S.map)go(0);document.fonts.load("40px 'Lilita One'").finally(()=>requestAnimationFrame(loop));
 }
+})();
+</script>
+<script>/* Where does a first-time player stop? Runs only on the first visit, until the first puzzle is solved.
+   Sends a step name and a few numbers. No name, no ID, nothing the player typed.
+   One row each time the page is left. "from" is the step already sent, so: stopped at X = rows with step X minus rows with from X. */
+(()=>{'use strict';
+const K='tidesum-first',ls=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},put=v=>{try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}};
+if(!/(^|\.)tidesum\.github\.io$/.test(location.hostname)||navigator.webdriver||/[?&]nt=1/.test(location.search))return;
+try{if(localStorage.getItem('vc-nt'))return;localStorage.setItem(K+'-t','1');localStorage.removeItem(K+'-t')}catch(e){return}   // no storage: we could not tell a first visit
+const old=ls(K);if(old&&(old.s==='done'||Date.now()-old.t>18e5))return;
+if(!old){const t=ls('tidesum'),n=ls('tenlights'),c=ls('tidesum-city');if(Object.values(t||{}).some(Boolean)||Object.keys(n&&n.s||{}).length||(c&&c.s||[]).some(Boolean))return}
+let sent=old?old.s:'',path=[],step='',door='',lv='',mv=0,sec=0,try_='';
+const now=()=>{let k='',go=false,won=false;mv=0;lv='';
+ if(TEN.on){door='7-12';const s=TEN.s;if(s.scr!=='play')return'7-12 '+s.scr;if(s.run)return'7-12 night';lv=s.goal;mv=s.mvN;go=s.busy||mv>0;won=!!s.won}
+ else if(CITY.on){door='13+';const s=CITY.s;if(s.scr!=='play')return'13+ menu';if(s.run)return'13+ night';lv=s.n;mv=s.tries+s.hits.length;go=s.busy||mv>0;won=s.won}
+ else{const S=TS.S;if(S.map)return S.shelf?'0-6 shelf':'doors';door='0-6';lv=S.i+1;won=S.st==='show';mv=S.gone.filter(g=>g>0).length;go=mv>0||S.st!=='ask'}
+ if(won)return'done';k=door+lv;if(go)try_=k;return door+(try_===k?' try':' look')};
+const dev=()=>matchMedia('(pointer:coarse)').matches?(innerHeight>innerWidth?'phone upright':'phone sideways'):'computer';
+const send=()=>{if(!step||step===sent)return;REPORT.post({kind:'first',step,door,lv,mv,sec:Math.round(sec),from:sent,path:path.slice(-12).join(' > '),dev:dev()}).beacon();sent=step;put({s:step,t:Date.now()})};
+const look=()=>{if(document.hidden)return;sec+=.25;const s=now();if(s!==step){step=s;path.push(s)}if(s==='done'){send();clearInterval(iv)}};
+const iv=setInterval(()=>{try{look()}catch(e){clearInterval(iv)}},250);
+const bye=()=>{if(sent!=='done')send()};
+document.addEventListener('visibilitychange',()=>document.hidden&&bye());addEventListener('pagehide',bye);
 })();
 </script><script>(function(){try{var S='tidesum',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})}).catch(function(){});}catch(e){}})();</script></body></html>
