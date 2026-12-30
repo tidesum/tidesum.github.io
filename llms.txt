@@ -12,4 +12,4 @@
 - [For parents](https://tidesum.github.io/parents.html): What your child’s math mistakes mean, with a picture to play and something to try at home.
 
 ## Related sites (same editor)
-- [Voice Beast](https://voice-beast.github.io/): count out loud, a focus game
+- [Voice Crown](https://voice-crown.github.io/en.html): count out loud, a focus game
