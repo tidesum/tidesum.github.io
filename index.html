@@ -847,7 +847,7 @@ if(!window.__headless){
    One row each time the page is left. "from" is the step already sent, so: stopped at X = rows with step X minus rows with from X. */
 (()=>{'use strict';
 const K='tidesum-first',ls=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},put=v=>{try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}};
-if(!/(^|\.)tidesum\.github\.io$/.test(location.hostname)||navigator.webdriver||/[?&]nt=1/.test(location.search))return;
+if(!/(^|\.)tidesum\.github\.io$/.test(location.hostname)||navigator.webdriver||/Claude\/|Headless/.test(navigator.userAgent)||/[?&]nt=1/.test(location.search))return;
 try{if(localStorage.getItem('vc-nt'))return;localStorage.setItem(K+'-t','1');localStorage.removeItem(K+'-t')}catch(e){return}   // no storage: we could not tell a first visit
 const old=ls(K);if(old&&(old.s==='done'||Date.now()-old.t>18e5))return;
 if(!old){const t=ls('tidesum'),n=ls('tenlights'),c=ls('tidesum-city');if(Object.values(t||{}).some(Boolean)||Object.keys(n&&n.s||{}).length||(c&&c.s||[]).some(Boolean))return}
@@ -864,4 +864,4 @@ const iv=setInterval(()=>{try{look()}catch(e){clearInterval(iv)}},250);
 const bye=()=>{if(sent!=='done')send()};
 document.addEventListener('visibilitychange',()=>document.hidden&&bye());addEventListener('pagehide',bye);
 })();
-</script><script>(function(){try{var S='tidesum',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})}).catch(function(){});}catch(e){}})();</script></body></html>
+</script><script>(function(){try{var S='tidesum',q=location.search;if(/[?&]nt=1/.test(q)||navigator.webdriver||/Claude\/|Headless/.test(navigator.userAgent))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})}).catch(function(){});}catch(e){}})();</script></body></html>
